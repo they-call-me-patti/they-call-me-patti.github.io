@@ -1,0 +1,6 @@
+# Basic Site Settings
+title: Mikey-P-Codes
+description: A blog about coding, technology, and other random stuff.
+
+#theme settings
+remote_theme: jekyllup/jekyll-theme-massively
