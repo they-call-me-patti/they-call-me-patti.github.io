@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import headshot from '../assets/headshot.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -12,7 +14,18 @@ const posts = await getPosts();
   <SiteHeader current="blog" />
 
   <main id="main">
-    <section aria-labelledby="name" class="pt-10 pb-6 sm:pt-14">
+    <section aria-labelledby="name" class="pt-10 pb-6 sm:pt-14 flex flex-col sm:flex-row-reverse sm:items-center sm:justify-between gap-7 sm:gap-12">
+      <div class="shrink-0 self-start sm:self-center rounded-full p-1.5 border border-gold/30">
+        <Image
+          src={headshot}
+          alt="Michael Pattison"
+          widths={[128, 256, 512]}
+          sizes="(min-width: 1024px) 256px, (min-width: 640px) 208px, 104px"
+          loading="eager"
+          class="block size-26 sm:size-52 lg:size-64 rounded-full object-cover"
+        />
+      </div>
+      <div class="min-w-0">
       <p class="kicker m-0 mb-4">They call me Patti</p>
       <h1 id="name" class="font-serif font-medium tracking-tight leading-[1.04] sm:leading-none text-5xl sm:text-7xl max-w-3xl m-0">False Positive</h1>
       <h2 class="font-serif font-medium text-5xl sm:text-3xl tracking-tight m-0">An impractical guide to technical sales and breaking things in the lab so they don't break in production.</h2>
@@ -21,6 +34,7 @@ const posts = await getPosts();
       <div class="mt-7 flex flex-wrap items-center gap-2.5">
         <a href="/about/" class="chip !text-fg hover:!border-gold/60">Read the résumé&nbsp;→</a>
         <span class="chip text-mut border-dashed" title="Based in Metro Detroit, working remotely">Metro Detroit — Remote</span>
+      </div>
       </div>
     </section>
 
