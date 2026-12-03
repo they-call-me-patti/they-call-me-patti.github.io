@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Draft posts (e.g. posts/example.html) are deliberately omitted until published. -->
+  <url>
+    <loc>https://mikey-p-codes.github.io/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://mikey-p-codes.github.io/about/</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+</urlset>
