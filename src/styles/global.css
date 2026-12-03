@@ -71,7 +71,10 @@
   & :where(code):not(:where(pre *, .not-prose *))::after { content: none; }
   & :where(pre):not(:where(.not-prose *)) { font-family: var(--font-mono); border: 1px solid rgba(237, 235, 227, .13); border-radius: .5rem; }
   & :where(img):not(:where(.not-prose *)) { border: 1px solid rgba(237, 235, 227, .13); border-radius: .5rem; height: auto; }
-  & :where(figcaption, img + em):not(:where(.not-prose *)) { font-family: var(--font-mono); font-size: .7rem; }
+  & :where(figcaption, img + em):not(:where(.not-prose *)) { font-family: var(--font-mono); font-size: .7rem; color: var(--mut); }
+  /* An *italic line* directly under an image acts as its caption: pull it up close. */
+  & :where(img:has(+ em)):not(:where(.not-prose *)) { margin-bottom: .75em; }
+  & :where(img + em):not(:where(.not-prose *)) { display: block; }
 }
 
 /* ---------------- print (resume as PDF) ---------------- */
