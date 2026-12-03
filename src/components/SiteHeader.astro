@@ -1,0 +1,24 @@
+---
+interface Props {
+  /** Which nav item is marked current. */
+  current?: 'blog' | 'about';
+  /** Optional gold suffix after the brand, e.g. "Posts" or "Résumé". */
+  section?: string;
+  /** Optional muted trailing label, e.g. "2026" or "Draft". */
+  note?: string;
+  /** Label for the About link. */
+  aboutLabel?: string;
+}
+const { current, section, note, aboutLabel = 'About' } = Astro.props;
+const active = 'text-fg/90 border-b-2 border-gold pb-1';
+const idle = 'hover:text-glow transition-colors';
+---
+
+<header class="flex items-center justify-between gap-4 border-b hairline py-5 no-print" aria-label="Site header">
+  <a href="/" class="font-mono text-xs tracking-[0.22em] uppercase text-mut hover:text-glow transition-colors">Michael Pattison{section && <Fragment> <span class="text-gold">· {section}</span></Fragment>}{note && <Fragment> <span class="text-fg/70">{note}</span></Fragment>}</a>
+  <nav aria-label="Site sections" class="font-mono text-xs tracking-[0.14em] uppercase text-mut">
+    <a href="/" aria-current={current === 'blog' ? 'page' : undefined} class:list={[current === 'blog' ? active : idle, 'mr-5']}>Blog</a>
+    <span aria-hidden="true" class="opacity-40 mr-2">·</span>
+    <a href="/about/" aria-current={current === 'about' ? 'page' : undefined} class:list={[current === 'about' ? active : idle, 'transition-colors']}>{aboutLabel}</a>
+  </nav>
+</header>

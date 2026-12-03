@@ -1,0 +1,13 @@
+<!-- Source for og-default.png (1200x630). Re-render after editing:
+     node -e "require('sharp')('src/assets/og-default.svg').png().toFile('src/assets/og-default.png')"
+     (sharp ships with Astro as an optional dependency.) -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#10141a"/>
+  <rect x="40" y="40" width="1120" height="550" rx="18" fill="none" stroke="#edeae1" stroke-opacity="0.13" stroke-width="2"/>
+  <text x="100" y="150" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" letter-spacing="5" fill="#cfa94f">THEY CALL ME PATTI</text>
+  <text x="96" y="320" font-family="Fraunces, Georgia, 'Times New Roman', serif" font-size="128" font-weight="500" fill="#edeae1">False Positive</text>
+  <text x="100" y="400" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="34" fill="#edeae1" fill-opacity="0.75">Technical sales, security and breaking things in the lab.</text>
+  <line x1="100" y1="480" x2="1100" y2="480" stroke="#edeae1" stroke-opacity="0.13" stroke-width="2"/>
+  <text x="100" y="535" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" letter-spacing="4" fill="#9ba2ac">MICHAEL PATTISON</text>
+  <text x="1100" y="535" text-anchor="end" font-family="IBM Plex Mono, Consolas, monospace" font-size="24" letter-spacing="2" fill="#e3bd6b">0xpatti.dev</text>
+</svg>

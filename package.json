@@ -1,22 +1,26 @@
 {
   "name": "mikey-p-codes.github.io",
   "version": "1.0.0",
-  "description": "They Call Me Patti \u2014 personal site of Michael Pattison (blog + r\u00e9sum\u00e9)",
+  "description": "False Positive — personal blog and résumé of Michael Pattison",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "build": "tailwindcss -c tailwind.config.js -i src/input.css -o css/site.css --minify",
-    "watch": "tailwindcss -c tailwind.config.js -i src/input.css -o css/site.css --watch"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "new": "node scripts/new-post.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/mikey-p-codes/mikey-p-codes.github.io.git"
   },
-  "type": "commonjs",
-  "bugs": {
-    "url": "https://github.com/mikey-p-codes/mikey-p-codes.github.io/issues"
-  },
-  "homepage": "https://github.com/mikey-p-codes/mikey-p-codes.github.io#readme",
-  "devDependencies": {
-    "tailwindcss": "^3.4.19"
-  },
-  "private": true
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.7",
+    "@tailwindcss/typography": "^0.5.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  }
 }

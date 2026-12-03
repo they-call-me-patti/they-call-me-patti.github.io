@@ -1,0 +1,23 @@
+{
+  // Type "post" at the top of a new file in src/content/posts/ and press Tab.
+  // Keep in sync with scripts/new-post.mjs.
+  "Blog post front matter": {
+    "scope": "markdown",
+    "prefix": "post",
+    "description": "Front matter for a new False Positive post (starts as a draft)",
+    "body": [
+      "---",
+      "title: \"${1:Post title}\"",
+      "description: \"${2:One-sentence summary used for the meta description, RSS and social cards.}\"",
+      "pubDate: $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
+      "# updatedDate: $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
+      "# ogImage: images/${TM_FILENAME_BASE}/cover.png",
+      "tags: [\"${3:general}\"]",
+      "draft: true",
+      "---",
+      "",
+      "$0",
+      ""
+    ]
+  }
+}

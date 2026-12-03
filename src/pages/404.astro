@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+---
+
+<BaseLayout title="404 — Page not found | False Positive" description="The requested page could not be found on False Positive." noindex>
+  <SiteHeader aboutLabel="About & Résumé" />
+
+  <main id="main">
+    <section aria-labelledby="not-found-title" class="pt-14 pb-16 sm:pt-20">
+      <p class="kicker m-0 mb-4">404 · Not found</p>
+      <h1 id="not-found-title" class="font-serif font-medium tracking-tight leading-[1.04] sm:leading-none text-5xl sm:text-7xl max-w-2xl m-0">This page isn't here.</h1>
+      <p class="mt-6 max-w-xl text-[1.05rem] sm:text-lg leading-relaxed sm:leading-7 text-fg/75">The link may be outdated, or the page moved during the site rebuild. Head back to the blog or jump straight to the résumé.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-2.5">
+        <a href="/" class="chip !text-fg hover:!border-gold/60">Home&nbsp;→</a>
+        <a href="/about/" class="chip">About &amp; Résumé&nbsp;→</a>
+      </div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

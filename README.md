@@ -1,82 +1,90 @@
-# They Call Me Patti — mikey-p-codes.github.io
+# False Positive — 0xpatti.dev
 
-Personal blog and résumé for Michael Pattison, built as plain static HTML styled with Tailwind CSS and hosted directly on GitHub Pages.
+Personal blog and résumé of Michael Pattison. Built with [Astro](https://astro.build) and Tailwind CSS v4, deployed to GitHub Pages by GitHub Actions on every push to `main`.
 
-## Structure
+## Run it locally
+
+```bash
+npm ci            # install exact versions from package-lock.json
+npm run dev       # http://localhost:4321, live reload, drafts visible
+npm run build     # production build into dist/ (drafts excluded)
+npm run preview   # serve dist/ to check the production build
+```
+
+Requires Node 22.23+ or 24 (CI uses Node 24).
+
+## Writing a new post
+
+Posts are Markdown files in `src/content/posts/`. The file name becomes the URL: `my-post.md` → `https://0xpatti.dev/posts/my-post.html`.
+
+**Option 1: from the terminal**
+
+```bash
+npm run new -- "My Post Title"
+```
+
+This creates `src/content/posts/my-post-title.md` with the front matter filled in, today's date and `draft: true`. It won't overwrite an existing file.
+
+**Option 2: in VS Code**
+
+Create `src/content/posts/my-post-title.md`, type `post`, press <kbd>Tab</kbd>, then tab through the fields.
+
+Either way you get this front matter:
+
+```yaml
+---
+title: "My Post Title"
+description: "One sentence. Used for the meta description, RSS and social cards."
+pubDate: 2026-12-02
+# updatedDate: 2026-12-10        # optional, shown as "Updated …"
+# ogImage: images/my-post-title/cover.png   # optional social card, ideally 1200x630
+tags: ["general"]                # the first tag is shown on the homepage card
+draft: true
+---
+```
+
+The post layout already renders the title as the page `<h1>`, with the description beneath it. Start the body at `##` headings. Plain Markdown is styled automatically (the Tailwind Typography `prose` classes), so you don't need any classes or HTML. Inline HTML still works if you need it.
+
+To publish, set `draft: false`, then commit and push to `main`. The workflow builds and deploys in about a minute. The homepage list, RSS feed and sitemap update automatically.
+
+## Drafts
+
+- `draft: true` posts appear in `npm run dev` with a **Draft** badge and a `noindex` tag, so you can preview them as they'll look.
+- They are left out of `npm run build` entirely: no page, no homepage card, no RSS item, no sitemap entry. It's safe to push a draft to `main`.
+
+## Images
+
+Put post images in `src/content/posts/images/<post-name>/` and reference them with a normal relative Markdown path:
+
+```markdown
+![Nmap output after the initial scan](images/my-post-title/nmap.png)
+```
+
+In VS Code you don't need to do this by hand. **Paste or drag an image into the post**, and `.vscode/settings.json` copies it into `images/<post-name>/` and inserts the link for you.
+
+At build time `astro:assets` converts these images to WebP and adds `width`, `height`, `loading="lazy"` and `decoding="async"`. Commit the originals, but resize anything huge to ~1600px wide first. A broken image path fails the build, so you'll know before it ships. Write `alt` text that describes what the image shows, and redact personal or customer data from screenshots.
+
+Every page uses `src/assets/og-default.png` as its social card unless a post sets `ogImage`. Its source is `src/assets/og-default.svg`, and the comment at the top of that file has the command to re-render it.
+
+## Project layout
 
 ```text
-.
-├── index.html          # Blog landing page & recent writing list
-├── about/
-│   └── index.html      # Clean, print-friendly résumé (About & Résumé)
-├── posts/
-│   └── example.html    # Starter draft scaffolding (noindex, unpublished)
-├── 404.html            # Branded GitHub Pages 404 page
-├── src/
-│   └── input.css       # Tailwind source, design tokens & print rules
-├── css/
-│   └── site.css        # Generated Tailwind output (do not hand-edit)
-├── tailwind.config.js  # Theme tokens & HTML content globs
-├── sitemap.xml         # Hand-maintained sitemap (published pages only)
-├── robots.txt          # Crawler rules & sitemap pointer
-├── package.json
-└── package-lock.json   # Intentionally committed for reproducible CSS builds
-images/              # Per-post screenshot folders - see images/README.md (empty dirs are not committed; they appear with the first image)
+src/
+  content/posts/        Markdown posts (+ images/<post-name>/)
+  content.config.ts     post front-matter schema
+  pages/                index, about/ (résumé), posts/[slug], 404, rss.xml
+  layouts/              BaseLayout (analytics TODO lives here), PostLayout
+  components/           BaseHead (SEO/OG/Twitter tags), SiteHeader, SiteFooter
+  styles/global.css     Tailwind, design tokens, prose theme, print rules
+public/                 copied as-is: CNAME, robots.txt, favicon.svg
+scripts/new-post.mjs    `npm run new`
+.github/                deploy workflow + Dependabot
 ```
-
-## Local development & preview
-
-Install dependencies and build `css/site.css`:
-
-```bash
-npm install
-npm run build
-```
-
-While editing HTML or `src/input.css`, run Tailwind in watch mode:
-
-```bash
-npm run watch
-```
-
-To preview locally (including root-relative paths on `404.html`), serve the repo root with any static HTTP server:
-
-```bash
-npx --yes serve .
-# or: python -m http.server 8000
-```
-
-> **Note:** Never hand-edit `css/site.css`. It is compiled from `src/input.css` and `tailwind.config.js` and committed alongside HTML changes so GitHub Pages can serve the site directly with no CI build step.
-
-## Writing & publishing a post
-
-1. Copy `posts/example.html` to `posts/<slug>.html`.
-2. Set the page `<title>` using the format `<Post title> | They Call Me Patti` and update `<meta name="description">`.
-3. Keep `<meta name="robots" content="noindex" />` and the `Draft` chip in place while drafting.
-4. When ready to publish:
-   - Remove `<meta name="robots" content="noindex" />`, the `Draft` badge, and the placeholder notice box.
-   - Update the header brand suffix (e.g., drop `Draft`) and replace the placeholder sections with your writeup (HackTheBox solve notes, current events, or field notes).
-   - Add a card linking to `posts/<slug>.html` to the `<ol>` inside the **Recent writing** section of `index.html` (and remove the example draft card once your first real post is live).
-   - Add the new `<url>` entry (`https://mikey-p-codes.github.io/posts/<slug>.html`) to `sitemap.xml` and bump `<lastmod>` on both the new entry and the homepage.
-   - Run `npm run build` so any new Tailwind utility classes are compiled into `css/site.css`, then commit the HTML, `sitemap.xml`, and `css/site.css` together.
-
-### Empty-state fallback (Recent writing)
-
-If the post list in `index.html` ever has zero entries, replace the `<ol>` inside `<section aria-label="Recent writing">` with a single dashed container (`border border-dashed hairline rounded-lg px-6 py-5`) noting that no posts are published yet and linking to `about/index.html`.
-
-## Images & screenshots
-
-Screenshots live in per-post folders under `images/posts/<slug>/` and are referenced from posts with relative paths like `../images/posts/example/fooothold.png` (from root pages, use `images/...` directly). No build step is needed for the images themselves; run `npm run build` after any Tailwind class additions so new classes land in `css/site.css` before you push.
-
-Quick rules - full detail, figure snippet and checklist live in [images/README.md](images/README.md):
-
-- Resize to ~1600px max; prefer WebP (or JPEG for dense shots) over large PNGs before committing.
-- Always include meaningful alt text, plus `loading="lazy"` and an explicit `w-full h-auto` style so pages don't jump while images load.
-- Confirm paths resolve in a local preview (`npx serve .`) before pushing - broken image links 404 silently on Pages otherwise.
-- Public site: redact personal data out of captures before committing them.
 
 ## Notes
 
-- **`about/index.html` (Résumé):** Includes `@media print` token overrides and `.no-print` chrome classes so the page prints cleanly to PDF from the browser. Review contact details before publishing changes.
-- **Custom domain:** `sitemap.xml` and `robots.txt` point to `https://mikey-p-codes.github.io/`. If you later attach a custom domain via `CNAME`, update those URLs to match.
-- **Lockfile:** `package-lock.json` is intentionally tracked (only `node_modules/` is ignored in `.gitignore`) to keep Tailwind builds reproducible across machines.
+- **URLs:** `build.format: 'preserve'` keeps the original URLs (`/posts/<slug>.html`, `/about/`). Don't change it without adding redirects.
+- **Feeds:** RSS is at `/rss.xml` and the sitemap at `/sitemap-index.xml`. Both are generated.
+- **Résumé printing:** the résumé prints cleanly to PDF from the browser. The `@media print` rules are in `global.css`.
+- **Analytics:** the Cloudflare Web Analytics snippet is commented out in `src/layouts/BaseLayout.astro`. Add your token and uncomment it.
+- **Deploys:** these need **Settings → Pages → Source: GitHub Actions**. The custom domain is set in the same screen.

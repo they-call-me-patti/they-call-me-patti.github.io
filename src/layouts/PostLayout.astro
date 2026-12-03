@@ -1,0 +1,54 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { SITE_TITLE } from '../consts';
+import { formatDate, formatTag, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { title, description, pubDate, updatedDate, ogImage, tags, draft } = post.data;
+const kicker = tags.length ? tags.map(formatTag).join(' · ') : 'Post';
+---
+
+<BaseLayout
+  title={`${title} | ${SITE_TITLE}`}
+  description={description}
+  image={ogImage}
+  type="article"
+  publishedTime={pubDate}
+  modifiedTime={updatedDate}
+  noindex={draft}
+>
+  <SiteHeader current="blog" section="Posts" note={draft ? 'Draft' : undefined} />
+
+  <main id="main">
+    <article class="pt-10 pb-10 sm:pt-14 max-w-3xl">
+      <header>
+        <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+          <p class="kicker m-0">{kicker}</p>
+          {draft && <span class="chip border-dashed !text-gold/80 !border-gold/40" title="Unpublished draft — only visible in npm run dev">Draft</span>}
+        </div>
+        <h1 class="font-serif font-medium tracking-tight leading-[1.06] sm:leading-none text-4xl sm:text-6xl m-0">{title}</h1>
+        <p class="mt-5 font-serif italic text-lg sm:text-2xl text-fg/80 leading-snug sm:leading-8 m-0">{description}</p>
+        <p class="mt-5 m-0 font-mono text-[0.65rem] tracking-[0.16em] uppercase text-mut">
+          <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
+          {updatedDate && <Fragment> · Updated <time datetime={updatedDate.toISOString()}>{formatDate(updatedDate)}</time></Fragment>}
+        </p>
+      </header>
+
+      <div class="mt-10 border-t hairline pt-8 prose prose-site sm:prose-lg max-w-none">
+        <slot />
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 pt-6 border-t hairline flex items-center justify-between gap-4 flex-wrap no-print">
+        <a href="/" class="chip !text-fg hover:!border-gold/60">←&nbsp;Back to Blog</a>
+        <a href="/about/" class="chip">About →</a>
+      </nav>
+    </article>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

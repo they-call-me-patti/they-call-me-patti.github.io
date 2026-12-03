@@ -1,0 +1,17 @@
+{
+  // Images pasted or dropped into a post are copied to
+  // src/content/posts/images/<post-file-name>/ and linked relatively,
+  // which astro:assets picks up and optimizes at build time.
+  "markdown.copyFiles.destination": {
+    "src/content/posts/**/*.md": "images/${documentBaseName}/"
+  },
+  "markdown.copyFiles.overwriteBehavior": "nameIncrementally",
+  "markdown.editor.filePaste.enabled": "always",
+  "markdown.editor.drop.enabled": "always",
+  "markdown.editor.pasteUrlAsFormattedLink.enabled": "smart",
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.quickSuggestions": { "comments": "off", "strings": "off", "other": "off" }
+  },
+  "cSpell.words": ["Astro", "markdownlint", "Pattison", "Patti", "0xpatti", "SOCRadar", "Artex"]
+}

@@ -1,0 +1,27 @@
+---
+import BaseHead, { type Props as HeadProps } from '../components/BaseHead.astro';
+import '../styles/global.css';
+
+type Props = HeadProps;
+const props = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <BaseHead {...props} />
+    {/*
+      TODO(analytics): Cloudflare Web Analytics (privacy-friendly, cookie-free).
+      Get the site token from Cloudflare dashboard → Analytics & Logs → Web Analytics,
+      paste it below and uncomment. This would be the only client-side script on the site.
+
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "YOUR_CLOUDFLARE_TOKEN"}'></script>
+    */}
+  </head>
+  <body class="bg-ink text-fg font-sans antialiased leading-relaxed">
+    <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-surface focus:text-fg focus:px-4 focus:py-2 focus:rounded">Skip to content</a>
+    <div class="mx-auto max-w-6xl px-5 sm:px-8 pb-16">
+      <slot />
+    </div>
+  </body>
+</html>
