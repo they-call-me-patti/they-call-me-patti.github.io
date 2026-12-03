@@ -21,6 +21,7 @@ Personal blog and résumé for Michael Pattison, built as plain static HTML styl
 ├── robots.txt          # Crawler rules & sitemap pointer
 ├── package.json
 └── package-lock.json   # Intentionally committed for reproducible CSS builds
+images/              # Per-post screenshot folders - see images/README.md (empty dirs are not committed; they appear with the first image)
 ```
 
 ## Local development & preview
@@ -62,6 +63,17 @@ npx --yes serve .
 ### Empty-state fallback (Recent writing)
 
 If the post list in `index.html` ever has zero entries, replace the `<ol>` inside `<section aria-label="Recent writing">` with a single dashed container (`border border-dashed hairline rounded-lg px-6 py-5`) noting that no posts are published yet and linking to `about/index.html`.
+
+## Images & screenshots
+
+Screenshots live in per-post folders under `images/posts/<slug>/` and are referenced from posts with relative paths like `../images/posts/example/fooothold.png` (from root pages, use `images/...` directly). No build step is needed for the images themselves; run `npm run build` after any Tailwind class additions so new classes land in `css/site.css` before you push.
+
+Quick rules - full detail, figure snippet and checklist live in [images/README.md](images/README.md):
+
+- Resize to ~1600px max; prefer WebP (or JPEG for dense shots) over large PNGs before committing.
+- Always include meaningful alt text, plus `loading="lazy"` and an explicit `w-full h-auto` style so pages don't jump while images load.
+- Confirm paths resolve in a local preview (`npx serve .`) before pushing - broken image links 404 silently on Pages otherwise.
+- Public site: redact personal data out of captures before committing them.
 
 ## Notes
 
