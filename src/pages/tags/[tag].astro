@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import PostCard from '../../components/PostCard.astro';
+import { SITE_TITLE } from '../../consts';
+import { getPosts, groupByTag, type TagGroup } from '../../lib/posts';
+
+// One page per tag, built automatically from post front matter.
+// With build.format 'preserve' this file emits /tags/<tag>.html.
+export async function getStaticPaths() {
+  const groups = groupByTag(await getPosts());
+  return groups.map((group) => ({ params: { tag: group.slug }, props: { group } }));
+}
+
+const { group } = Astro.props as { group: TagGroup };
+const count = group.posts.length;
+---
+
+<BaseLayout
+  title={`${group.label} | ${SITE_TITLE}`}
+  description={`${count} ${count === 1 ? 'post' : 'posts'} tagged “${group.label}” on ${SITE_TITLE}.`}
+>
+  <SiteHeader current="blog" section="Tags" />
+
+  <main id="main">
+    <section class="pt-10 pb-8 sm:pt-14 max-w-3xl">
+      <p class="kicker m-0 mb-4">Tagged · {count} {count === 1 ? 'post' : 'posts'}</p>
+      <h1 class="font-serif font-medium tracking-tight leading-[1.06] sm:leading-none text-4xl sm:text-6xl m-0">{group.label}</h1>
+
+      <ol class="mt-10 m-0 p-0 list-none flex flex-col gap-4">
+        {group.posts.map((post) => <li><PostCard post={post} /></li>)}
+      </ol>
+
+      <nav aria-label="Tag navigation" class="mt-12 pt-6 border-t hairline flex items-center justify-between gap-4 flex-wrap no-print">
+        <a href="/" class="chip !text-fg hover:!border-gold/60">←&nbsp;Back to Blog</a>
+        <a href="/tags/" class="chip">All tags →</a>
+      </nav>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SiteHeader from '../../components/SiteHeader.astro';
+import SiteFooter from '../../components/SiteFooter.astro';
+import { SITE_TITLE } from '../../consts';
+import { getPosts, groupByTag, tagUrl } from '../../lib/posts';
+
+const groups = groupByTag(await getPosts());
+---
+
+<BaseLayout title={`Tags | ${SITE_TITLE}`} description={`Every topic covered on ${SITE_TITLE}.`}>
+  <SiteHeader current="blog" section="Tags" />
+
+  <main id="main">
+    <section class="pt-10 pb-8 sm:pt-14 max-w-3xl">
+      <p class="kicker m-0 mb-4">Browse by topic</p>
+      <h1 class="font-serif font-medium tracking-tight leading-[1.06] sm:leading-none text-4xl sm:text-6xl m-0">Tags</h1>
+
+      {groups.length > 0 ? (
+        <ul class="mt-10 m-0 p-0 list-none flex flex-wrap gap-2.5">
+          {groups.map((group) => (
+            <li>
+              <a href={tagUrl(group.slug)} class="chip uppercase text-xs tracking-[0.14em] hover:!border-gold/60">
+                {group.label} <span class="text-gold">{group.posts.length}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="mt-10 text-mut">No tags yet.</p>
+      )}
+
+      <nav aria-label="Tag navigation" class="mt-12 pt-6 border-t hairline no-print">
+        <a href="/" class="chip !text-fg hover:!border-gold/60">←&nbsp;Back to Blog</a>
+      </nav>
+    </section>
+  </main>
+
+  <SiteFooter />
+</BaseLayout>

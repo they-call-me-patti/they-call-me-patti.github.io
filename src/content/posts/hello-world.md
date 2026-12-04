@@ -12,6 +12,8 @@ updatedDate: 2026-12-04
 tags: ["field-notes", "example"]
 # ogImage      → optional social-card image (relative path, ideally 1200x630); omit to use the site default
 # ogImage: images/hello-world/sample-screenshot.png
+# pinned       → optional; true keeps the post at the top of the homepage (newest pinned first)
+# pinned: true
 # draft        → true = only visible in `npm run dev`; set to false to publish
 draft: true
 ---
@@ -67,6 +69,43 @@ def check(url: str) -> bool:
 > Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus lacinia odio vitae vestibulum vestibulum. Cras venenatis euismod malesuada.
 >
 > — Someone quotable
+
+Start a blockquote with `[!type]` to turn it into a callout — same syntax as Obsidian (and GitHub's five alerts). Capitalization doesn't matter.
+
+Types: `note`, `info`, `todo`, `abstract` (`summary`, `tldr`), `tip` (`hint`), `important`, `success` (`check`, `done`), `question` (`help`, `faq`), `warning` (`attention`), `caution`, `failure` (`fail`, `missing`), `danger` (`error`), `bug`, `example`, `quote` (`cite`). Anything else gets the note style.
+
+Text after the marker becomes the title; add `-` (collapsed) or `+` (open) to make it foldable:
+
+> [!tip] Use nmap's `-sV` flag
+> A custom title replaces the default type name.
+
+> [!success] Flag captured
+
+> [!faq]- Click to expand — is this legal?
+> Only against systems you're authorized to test. Foldable callouts are handy for CTF spoilers.
+
+> [!example]+ Starts open
+> Click the title to collapse it.
+>
+> > [!bug] Nested callouts work too
+> > Just add another `>`.
+
+The five GitHub alert types:
+
+> [!NOTE]
+> Lorem ipsum dolor sit amet — useful background the reader might skim past.
+
+> [!TIP]
+> Consectetur adipiscing elit: a shortcut or better way to do the thing.
+
+> [!IMPORTANT]
+> Vivamus lacinia odio — something the reader needs to know to succeed.
+
+> [!WARNING]
+> Cras venenatis euismod — **don't** run this against production.
+
+> [!CAUTION]
+> Malesuada fames — this can break things or have consequences.
 
 ## Images
 

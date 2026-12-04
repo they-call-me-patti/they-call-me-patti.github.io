@@ -17,7 +17,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
     <section aria-labelledby="name" class="pt-10 pb-6 sm:pt-14">
       <h1 id="name" class="font-serif font-medium tracking-tight leading-[1.02] sm:leading-none text-5xl sm:text-7xl">Michael Pattison</h1>
       <p class="mt-4 font-serif italic text-lg sm:text-2xl text-fg/85 max-w-3xl leading-snug sm:leading-8">Senior Solutions Engineer &nbsp;·&nbsp; Security Presales Leader &nbsp;·&nbsp; AI Solutions Builder</p>
-      <p class="mt-6 max-w-3xl text-[1.05rem] sm:text-lg leading-relaxed sm:leading-7 text-fg/75">Solutions engineer with 15 years in security presales who builds the integrations, automations and AI workflows that win technical evaluations and scale the team around them. Converts proofs of value to closed deals at 55% against a 36% company average, ships integration code into vendor production, and built AI tooling adopted by a 10+ person global SE team. Certified Red Team Operator who sells on provable, exploitable attack paths rather than vulnerability counts.</p>
+      <p class="mt-6 max-w-3xl font-reading text-[1.05rem] sm:text-lg leading-relaxed sm:leading-7 text-fg/75">Solutions engineer with 15 years in security presales who builds the integrations, automations and AI workflows that win technical evaluations and scale the team around them. Converts proofs of value to closed deals at 55% against a 36% company average, ships integration code into vendor production, and built AI tooling adopted by a 10+ person global SE team. Certified Red Team Operator who sells on provable, exploitable attack paths rather than vulnerability counts.</p>
       <div class="mt-7 flex flex-wrap items-center gap-2.5" role="list" aria-label="Contact links">
         <span class="chip !text-mut border-dashed" title="Based in Metro Detroit, working remotely">Detroit, MI — Remote</span>
         <a class="chip" role="listitem" href="mailto:michael@0xpatti.dev">michael@0xpatti.dev</a>
@@ -51,28 +51,28 @@ import SiteFooter from '../../components/SiteFooter.astro';
           <span aria-hidden="true" class="font-serif italic text-gold/90 text-2xl leading-none pt-1 select-none">01</span>
           <div>
             <h3 class="m-0 mb-2 font-semibold text-lg tracking-tight text-fg">AI presales workflow — notes → call summaries → Salesforce</h3>
-            <p class="m-0 max-w-3xl leading-relaxed text-mut">Built an end-to-end pipeline that merges meeting notes with AI-generated call summaries and writes structured opportunity updates into Salesforce, cutting post-call admin from ~30 to about 10 minutes per meeting (roughly 65%) — saving about 13 hours across 42 demo and POC meetings in two months. Documented as a playbook shared with the SE team.</p>
+            <p class="m-0 max-w-3xl font-reading leading-relaxed text-mut">Built an end-to-end pipeline that merges meeting notes with AI-generated call summaries and writes structured opportunity updates into Salesforce, cutting post-call admin from ~30 to about 10 minutes per meeting (roughly 65%) — saving about 13 hours across 42 demo and POC meetings in two months. Documented as a playbook shared with the SE team.</p>
           </div>
         </li>
         <li class="grid grid-cols-[2.75rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-4 py-6">
           <span aria-hidden="true" class="font-serif italic text-gold/90 text-2xl leading-none pt-1 select-none">02</span>
           <div>
             <h3 class="m-0 mb-2 font-semibold text-lg tracking-tight text-fg">Local POC management dashboard</h3>
-            <p class="m-0 max-w-3xl leading-relaxed text-mut">Zero-dependency local web app — Python standard library only, no hosted backend, so customer data never leaves the laptop. The daily command center for live proofs of concept: per-customer checklist completion, latest meeting notes, and a timeline of every POC and the pipeline at stake ($266K across 6 open POCs today). Expiry alerts at 7, 3 and 1 days include one-click jump to the extension workflow; a demo board and re-engage queue keep follow-ups from slipping.</p>
+            <p class="m-0 max-w-3xl font-reading leading-relaxed text-mut">Zero-dependency local web app — Python standard library only, no hosted backend, so customer data never leaves the laptop. The daily command center for live proofs of concept: per-customer checklist completion, latest meeting notes, and a timeline of every POC and the pipeline at stake ($266K across 6 open POCs today). Expiry alerts at 7, 3 and 1 days include one-click jump to the extension workflow; a demo board and re-engage queue keep follow-ups from slipping.</p>
           </div>
         </li>
         <li class="grid grid-cols-[2.75rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-4 py-6">
           <span aria-hidden="true" class="font-serif italic text-gold/90 text-2xl leading-none pt-1 select-none">03</span>
           <div>
             <h3 class="m-0 mb-2 font-semibold text-lg tracking-tight text-fg">AI-assisted alert triage (SOCRadar)</h3>
-            <p class="m-0 max-w-3xl leading-relaxed text-mut">Built Level 1 triage skills on the SOCRadar API and Claude Code that automatically dismiss false-positive brand-protection and impersonation alerts — run before every POC check-in to confirm customer tenants are clean and surface the alerts that need action.</p>
+            <p class="m-0 max-w-3xl font-reading leading-relaxed text-mut">Built Level 1 triage skills on the SOCRadar API and Claude Code that automatically dismiss false-positive brand-protection and impersonation alerts — run before every POC check-in to confirm customer tenants are clean and surface the alerts that need action.</p>
           </div>
         </li>
         <li class="grid grid-cols-[2.75rem_1fr] sm:grid-cols-[3.5rem_1fr] gap-4 py-6">
           <span aria-hidden="true" class="font-serif italic text-gold/90 text-2xl leading-none pt-1 select-none">04</span>
           <div>
             <h3 class="m-0 mb-2 font-semibold text-lg tracking-tight text-fg">Local LLM lab</h3>
-            <p class="m-0 max-w-3xl leading-relaxed text-mut">Runs quantized (Q4) open-weight models on a 24 GB VRAM workstation with LM Studio (llama.cpp) and Unsloth builds, comparing them against Claude and Gemini — studying how attackers can weaponize local and uncensored models through agent frameworks and MCP-connected tooling.</p>
+            <p class="m-0 max-w-3xl font-reading leading-relaxed text-mut">Runs quantized (Q4) open-weight models on a 24 GB VRAM workstation with LM Studio (llama.cpp) and Unsloth builds, comparing them against Claude and Gemini — studying how attackers can weaponize local and uncensored models through agent frameworks and MCP-connected tooling.</p>
           </div>
         </li>
       </ol>
@@ -92,11 +92,11 @@ import SiteFooter from '../../components/SiteFooter.astro';
             <h3 class="m-0 mb-1 font-serif font-semibold text-2xl tracking-tight leading-snug text-fg">SOCRadar</h3>
             <p class="m-0 mb-4 font-mono text-xs tracking-[0.05em] uppercase text-mut">Senior Solutions Engineer — Extended Threat Intelligence (CTI · EASM · Digital Risk Protection)</p>
             <ul class="list-none p-0 m-0 space-y-3">
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Technical lead across 240+ opportunities and $5.8M in open pipeline. Deals with a structured proof of value close at 55% (11 of 20) — 1.5× the 36% company average, contributing to $820K in closed-won business since Oct 2025.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built an AI-powered POC reporting tool that pulls customer data through the platform APIs into a standard report template and uses Google Gemini to write an executive summary for each category; cut report prep from 1.5–2 hours to 20 minutes (about 80% faster). Adopted by the full global SE team (10+ engineers).</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Prototyped a pipeline that feeds SOCRadar dark-web credential findings into BloodHound to validate exposed credentials against Active Directory and map privilege-escalation paths — proving the external-to-internal attack path ahead of SOCRadar's native Entra ID integration.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Found and fixed a data-handling defect that broke IOC and threat-feed ingestion in the SOCRadar–Wazuh SIEM integration; wrote the corrected code, which the integrations team reviewed and merged to production.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Engineered a multi-operator command-and-control framework (Go, Rust payloads, Beacon Object Files) in an isolated SnapLabs cyber range to emulate real adversary tradecraft for detection validation.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Technical lead across 240+ opportunities and $5.8M in open pipeline. Deals with a structured proof of value close at 55% (11 of 20) — 1.5× the 36% company average, contributing to $820K in closed-won business since Oct 2025.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built an AI-powered POC reporting tool that pulls customer data through the platform APIs into a standard report template and uses Google Gemini to write an executive summary for each category; cut report prep from 1.5–2 hours to 20 minutes (about 80% faster). Adopted by the full global SE team (10+ engineers).</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Prototyped a pipeline that feeds SOCRadar dark-web credential findings into BloodHound to validate exposed credentials against Active Directory and map privilege-escalation paths — proving the external-to-internal attack path ahead of SOCRadar's native Entra ID integration.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Found and fixed a data-handling defect that broke IOC and threat-feed ingestion in the SOCRadar–Wazuh SIEM integration; wrote the corrected code, which the integrations team reviewed and merged to production.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Engineered a multi-operator command-and-control framework (Go, Rust payloads, Beacon Object Files) in an isolated SnapLabs cyber range to emulate real adversary tradecraft for detection validation.</li>
             </ul>
           </div>
         </li>
@@ -109,9 +109,9 @@ import SiteFooter from '../../components/SiteFooter.astro';
             <h3 class="m-0 mb-1 font-serif font-semibold text-2xl tracking-tight leading-snug text-fg">BforeAI</h3>
             <p class="m-0 mb-4 font-mono text-xs tracking-[0.05em] uppercase text-mut">Sales Engineer — Northeast</p>
             <ul class="list-none p-0 m-0 space-y-3">
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Ran technical sales for the Northeast territory at an early-stage company, taking a new product to enterprise security teams through demos and technical evaluations.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led introductory and deep-dive technical sessions with prospects and existing customers to uncover expansion opportunities.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built test integrations with Microsoft Sentinel and OpenCTI to validate BforeAI's API and TAXII data connectors, mapping what customers could and couldn't automate in their SIEM and TIP workflows.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Ran technical sales for the Northeast territory at an early-stage company, taking a new product to enterprise security teams through demos and technical evaluations.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led introductory and deep-dive technical sessions with prospects and existing customers to uncover expansion opportunities.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built test integrations with Microsoft Sentinel and OpenCTI to validate BforeAI's API and TAXII data connectors, mapping what customers could and couldn't automate in their SIEM and TIP workflows.</li>
             </ul>
           </div>
         </li>
@@ -126,15 +126,15 @@ import SiteFooter from '../../components/SiteFooter.astro';
               <div>
                 <h4 class="m-0 mb-2.5 font-semibold text-base tracking-tight text-fg flex flex-wrap items-baseline gap-x-3">Brand Technical Seller — Federal <em class="not-italic font-mono font-medium text-xs tracking-[0.08em] uppercase text-mut">IBM · Jan 2024 – Nov 2024</em></h4>
                 <ul class="list-none p-0 m-0 space-y-3">
-                  <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Delivered attack surface reviews to federal agencies, from analysts to CISOs, showing defenders an adversary's view of their exposure.</li>
-                  <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led technical presentations, demos and POCs for federal prospects — including two U.S. Department of the Treasury opportunities.</li>
-                  <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Advocated prioritizing exploitable, likely-targeted exposures over raw vulnerability counts in customer remediation planning.</li>
+                  <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Delivered attack surface reviews to federal agencies, from analysts to CISOs, showing defenders an adversary's view of their exposure.</li>
+                  <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led technical presentations, demos and POCs for federal prospects — including two U.S. Department of the Treasury opportunities.</li>
+                  <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Advocated prioritizing exploitable, likely-targeted exposures over raw vulnerability counts in customer remediation planning.</li>
                 </ul>
               </div>
               <div class="border-t border-fg/10 pt-6">
                 <h4 class="m-0 mb-2.5 font-semibold text-base tracking-tight text-fg flex flex-wrap items-baseline gap-x-3">Senior Solutions Engineer (Randori) <em class="not-italic font-mono font-medium text-xs tracking-[0.08em] uppercase text-mut">Nov 2022 – Jan 2024</em></h4>
                 <ul class="list-none p-0 m-0 space-y-3">
-                  <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built a subdomain-takeover detection feature with the Randori Python API that finds and labels takeover candidates; it shipped in the product as a saved query.</li>
+                  <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built a subdomain-takeover detection feature with the Randori Python API that finds and labels takeover candidates; it shipped in the product as a saved query.</li>
                 </ul>
               </div>
             </div>
@@ -149,9 +149,9 @@ import SiteFooter from '../../components/SiteFooter.astro';
             <h3 class="m-0 mb-1 font-serif font-semibold text-2xl tracking-tight leading-snug text-fg">SCYTHE</h3>
             <p class="m-0 mb-4 font-mono text-xs tracking-[0.05em] uppercase text-mut">Presales Adversary Emulation Engineer — Breach and Attack Simulation</p>
             <ul class="list-none p-0 m-0 space-y-3">
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Ran proofs of concept proving BAS capability and integration in customer environments for direct and channel sales.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led workshops and architecture design sessions that helped red teams automate the deployment of adversary TTPs.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Co-developed Black Basta ransomware TTPs with the Adversary Emulation Services team, published in the SCYTHE threat library.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Ran proofs of concept proving BAS capability and integration in customer environments for direct and channel sales.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led workshops and architecture design sessions that helped red teams automate the deployment of adversary TTPs.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Co-developed Black Basta ransomware TTPs with the Adversary Emulation Services team, published in the SCYTHE threat library.</li>
             </ul>
           </div>
         </li>
@@ -164,10 +164,10 @@ import SiteFooter from '../../components/SiteFooter.astro';
             <h3 class="m-0 mb-1 font-serif font-semibold text-2xl tracking-tight leading-snug text-fg">VMware Carbon Black</h3>
             <p class="m-0 mb-4 font-mono text-xs tracking-[0.05em] uppercase text-mut">Senior Partner Solutions Architect — Security</p>
             <ul class="list-none p-0 m-0 space-y-3">
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Designed and launched MSSP and incident-response partner services for resellers, global system integrators and MSSP/MDR partners; launched services with 4 partners.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Worked with Partner Business Managers to create Carbon Black service offerings where none existed — including CDW's first incident response service, built on Carbon Black Cloud.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Ran quarterly technical enablement workshops, training about 23 partner engineers each quarter.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Authored the VMware VCP Endpoint Concentration certification exam and served as VMware Subject Matter Expert for EDR.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Designed and launched MSSP and incident-response partner services for resellers, global system integrators and MSSP/MDR partners; launched services with 4 partners.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Worked with Partner Business Managers to create Carbon Black service offerings where none existed — including CDW's first incident response service, built on Carbon Black Cloud.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Ran quarterly technical enablement workshops, training about 23 partner engineers each quarter.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Authored the VMware VCP Endpoint Concentration certification exam and served as VMware Subject Matter Expert for EDR.</li>
             </ul>
           </div>
         </li>
@@ -180,14 +180,14 @@ import SiteFooter from '../../components/SiteFooter.astro';
             <h3 class="m-0 mb-1 font-serif font-semibold text-2xl tracking-tight leading-snug text-fg">WatchGuard Technologies</h3>
             <p class="m-0 mb-4 font-mono text-xs tracking-[0.05em] uppercase text-mut">Channel Sales Engineer — CDW</p>
             <ul class="list-none p-0 m-0 space-y-3">
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led competitive evaluations that displaced Fortinet and Cisco.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Trained CDW inside solution architects on WatchGuard products and services.</li>
-              <li class="relative pl-5 leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built and ran the firewall and wireless security demo lab; presented live ransomware prevention and network monitoring at trade shows.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Led competitive evaluations that displaced Fortinet and Cisco.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Trained CDW inside solution architects on WatchGuard products and services.</li>
+              <li class="relative pl-5 font-reading leading-relaxed text-fg/80 before:content-['–'] before:absolute before:left-0 before:top-[1px] before:text-gold before:font-medium">Built and ran the firewall and wireless security demo lab; presented live ransomware prevention and network monitoring at trade shows.</li>
             </ul>
           </div>
         </li>
       </ol>
-      <p class="mt-6 mb-0 flex gap-3 items-start text-sm leading-relaxed text-mut border-l-2 border-fg/20 pl-4 max-w-3xl"><span aria-hidden="true" class="text-gold font-serif italic select-none">—</span><span><b class="text-fg/85 font-semibold">Earlier — Zones Inc. (2011–2014):</b> Inside Solution Architect, Security — advised account managers across the top 20 security vendors and ran Fortinet and SonicWALL demos to replace aging Cisco ASA appliances.</span></p>
+      <p class="mt-6 mb-0 flex gap-3 items-start font-reading text-sm leading-relaxed text-mut border-l-2 border-fg/20 pl-4 max-w-3xl"><span aria-hidden="true" class="text-gold font-serif italic select-none">—</span><span><b class="text-fg/85 font-semibold">Earlier — Zones Inc. (2011–2014):</b> Inside Solution Architect, Security — advised account managers across the top 20 security vendors and ran Fortinet and SonicWALL demos to replace aging Cisco ASA appliances.</span></p>
     </section>
 
     <!-- SKILLS -->
@@ -197,19 +197,19 @@ import SiteFooter from '../../components/SiteFooter.astro';
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-6">
         <div class="pt-4 border-t hairline">
           <h3 class="m-0 mb-2.5 font-mono text-xs tracking-[0.18em] uppercase text-gold">AI &amp; automation</h3>
-          <p class="m-0 leading-relaxed text-mut max-w-md">Claude Code · Google Gemini · local LLM inference (llama.cpp, Strata, Unsloth — Q4 quantized models) · agentic and AI-assisted workflows · Salesforce integration</p>
+          <p class="m-0 font-reading leading-relaxed text-mut max-w-md">Claude Code · Google Gemini · local LLM inference (llama.cpp, Strata, Unsloth — Q4 quantized models) · agentic and AI-assisted workflows · Salesforce integration</p>
         </div>
         <div class="pt-4 border-t hairline">
           <h3 class="m-0 mb-2.5 font-mono text-xs tracking-[0.18em] uppercase text-gold">Engineering</h3>
-          <p class="m-0 leading-relaxed text-mut max-w-md">Go · Rust · Python · JavaScript — REST API integrations · local-first web apps on the Python standard library</p>
+          <p class="m-0 font-reading leading-relaxed text-mut max-w-md">Go · Rust · Python · JavaScript — REST API integrations · local-first web apps on the Python standard library</p>
         </div>
         <div class="pt-4 border-t hairline">
           <h3 class="m-0 mb-2.5 font-mono text-xs tracking-[0.18em] uppercase text-gold">Security &amp; practice</h3>
-          <p class="m-0 leading-relaxed text-mut max-w-md">Attack path validation · adversary emulation and BAS · C2 development · BloodHound / Active Directory · CTI · External Attack Surface Management · Digital Risk Protection · EDR · SIEM (Sentinel, Wazuh) · OpenCTI</p>
+          <p class="m-0 font-reading leading-relaxed text-mut max-w-md">Attack path validation · adversary emulation and BAS · C2 development · BloodHound / Active Directory · CTI · External Attack Surface Management · Digital Risk Protection · EDR · SIEM (Sentinel, Wazuh) · OpenCTI</p>
         </div>
         <div class="pt-4 border-t hairline">
           <h3 class="m-0 mb-2.5 font-mono text-xs tracking-[0.18em] uppercase text-gold">Certifications</h3>
-          <p class="m-0 leading-relaxed text-mut max-w-md">Certified Red Team Operator (CRTO) — Zero Point Security · VMware VCP Endpoint Concentration · HTB Certified Penetration Testing Specialist (CPTS), in progress, target Q1 2027</p>
+          <p class="m-0 font-reading leading-relaxed text-mut max-w-md">Certified Red Team Operator (CRTO) — Zero Point Security · VMware VCP Endpoint Concentration · HTB Certified Penetration Testing Specialist (CPTS), in progress, target Q1 2027</p>
         </div>
       </div>
     </section>
@@ -220,7 +220,7 @@ import SiteFooter from '../../components/SiteFooter.astro';
       <h2 id="edu-title" class="font-serif font-medium tracking-tight text-4xl sm:text-5xl leading-[1.08] sm:leading-none m-0 mb-8">Education</h2>
       <div class="grid grid-cols-[2rem_1fr] gap-4 max-w-3xl border-b hairline pb-6">
         <span aria-hidden="true" class="font-serif italic text-mut select-none pt-0.5">·</span>
-        <p class="m-0 leading-relaxed text-fg/85 max-w-2xl"><b class="text-fg font-semibold">Finger Lakes Community College</b> — Canandaigua, NY &nbsp;·&nbsp; Coursework toward an A.S. in Music (Classical Guitar performance)</p>
+        <p class="m-0 font-reading leading-relaxed text-fg/85 max-w-2xl"><b class="text-fg font-semibold">Finger Lakes Community College</b> — Canandaigua, NY &nbsp;·&nbsp; Coursework toward an A.S. in Music (Classical Guitar performance)</p>
       </div>
     </section>
   </main>

@@ -5,9 +5,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { SITE_DESCRIPTION } from '../consts';
-import { getPosts, postUrl, formatDate, formatTag } from '../lib/posts';
+import PostCard from '../components/PostCard.astro';
+import { getPosts, pinnedFirst } from '../lib/posts';
 
-const posts = await getPosts();
+const posts = pinnedFirst(await getPosts());
 ---
 
 <BaseLayout title="False Positive — Michael Pattison" description={SITE_DESCRIPTION}>
@@ -41,26 +42,16 @@ const posts = await getPosts();
       {posts.length > 0 ? (
         <ol class="m-0 p-0 list-none max-w-3xl flex flex-col gap-4">
           {posts.map((post) => (
-            <li>
-              <a href={postUrl(post)} class="group block border border-dashed hairline rounded-lg px-6 py-5 hover:border-gold/40 transition-colors">
-                <div class="flex items-center justify-between gap-3 flex-wrap mb-2.5">
-                  <span class="font-mono text-[0.65rem] tracking-[0.16em] uppercase text-mut">
-                    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
-                    {post.data.tags[0] && <Fragment> · {formatTag(post.data.tags[0])}</Fragment>}
-                  </span>
-                  {post.data.draft && <span class="chip border-dashed !text-gold/80 !border-gold/40 text-[0.65rem]">Draft</span>}
-                </div>
-                <h2 class="m-0 font-serif text-2xl sm:text-[1.75rem] tracking-tight leading-snug max-w-xl group-hover:text-glow transition-colors">{post.data.title}</h2>
-                <p class="mt-2 m-0 max-w-xl text-mut leading-relaxed">{post.data.description}</p>
-                <span class="inline-flex mt-3 font-mono text-xs tracking-[0.14em] uppercase text-gold group-hover:text-glow transition-colors">Read the post&nbsp;→</span>
-              </a>
-            </li>
+            <li><PostCard post={post} showPinned /></li>
           ))}
         </ol>
       ) : (
         <div class="max-w-3xl border border-dashed hairline rounded-lg px-6 py-5 text-mut leading-relaxed">
           No posts published yet. In the meantime, <a href="/about/" class="text-glow underline decoration-gold/50 underline-offset-4 hover:decoration-glow transition-colors">read the résumé</a>.
         </div>
+      )}
+      {posts.length > 0 && (
+        <p class="mt-6 m-0"><a href="/tags/" class="chip !text-fg hover:!border-gold/60">Browse by tag&nbsp;→</a></p>
       )}
       <p class="mt-6 m-0 max-w-lg text-mut leading-relaxed">In addition to trying to be creative I'm also using this as a nice spot to host my resume: <a href="/about/" class="text-glow underline decoration-gold/50 underline-offset-4 hover:decoration-glow transition-colors">read it here</a>.</p>
     </section>

@@ -1,0 +1,35 @@
+---
+import { postUrl, formatDate, formatTag, tagUrl, type Post } from '../lib/posts';
+
+interface Props {
+  post: Post;
+  /** Show the "Pinned" badge (homepage only). */
+  showPinned?: boolean;
+}
+const { post, showPinned = false } = Astro.props;
+const tag = post.data.tags[0];
+---
+
+<!--
+  The whole card is clickable via a "stretched" title link (after:absolute inset-0),
+  which keeps the tag link valid — links can't be nested inside other links.
+-->
+<article class="group relative border border-dashed hairline rounded-lg px-6 py-5 hover:border-gold/40 transition-colors">
+  <div class="flex items-center justify-between gap-3 flex-wrap mb-2.5">
+    <span class="font-mono text-[0.65rem] tracking-[0.16em] uppercase text-mut">
+      <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate)}</time>
+      {tag && <Fragment> · <a href={tagUrl(tag)} class="relative z-10 hover:text-glow underline decoration-transparent hover:decoration-gold/60 underline-offset-4 transition-colors">{formatTag(tag)}</a></Fragment>}
+    </span>
+    {(post.data.draft || (showPinned && post.data.pinned)) && (
+      <span class="flex items-center gap-2">
+        {showPinned && post.data.pinned && <span class="chip !text-gold !border-gold/50 text-[0.65rem] uppercase tracking-[0.16em]">Pinned</span>}
+        {post.data.draft && <span class="chip border-dashed !text-gold/80 !border-gold/40 text-[0.65rem]">Draft</span>}
+      </span>
+    )}
+  </div>
+  <h2 class="m-0 font-serif text-2xl sm:text-[1.75rem] tracking-tight leading-snug max-w-xl group-hover:text-glow transition-colors">
+    <a href={postUrl(post)} class="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-2 focus-visible:after:outline-gold">{post.data.title}</a>
+  </h2>
+  <p class="mt-2 m-0 max-w-xl text-mut leading-relaxed">{post.data.description}</p>
+  <span aria-hidden="true" class="inline-flex mt-3 font-mono text-xs tracking-[0.14em] uppercase text-gold group-hover:text-glow transition-colors">Read the post&nbsp;→</span>
+</article>

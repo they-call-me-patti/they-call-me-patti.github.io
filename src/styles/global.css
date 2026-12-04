@@ -21,6 +21,8 @@
   --color-glow: var(--glow);
   --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-serif: Fraunces, Georgia, 'Times New Roman', serif;
+  /* Post body text: a book face designed for long-form screen reading. */
+  --font-reading: Literata, Georgia, 'Times New Roman', serif;
   --font-mono: 'IBM Plex Mono', SFMono-Regular, Consolas, monospace;
 }
 
@@ -63,6 +65,8 @@
   --tw-prose-th-borders: rgba(237, 235, 227, .13);
   --tw-prose-td-borders: rgba(237, 235, 227, .13);
 
+  font-family: var(--font-reading);
+
   & :where(h1, h2, h3, h4):not(:where(.not-prose *)) { font-family: var(--font-serif); font-weight: 500; letter-spacing: -0.025em; }
   & :where(a):not(:where(.not-prose *)) { text-decoration-color: color-mix(in oklab, var(--gold) 50%, transparent); text-underline-offset: 4px; transition: text-decoration-color .18s ease; }
   & :where(a):not(:where(.not-prose *)):hover { text-decoration-color: var(--glow); }
@@ -76,6 +80,62 @@
   & :where(img:has(+ em)):not(:where(.not-prose *)) { margin-bottom: .75em; }
   & :where(img + em):not(:where(.not-prose *)) { display: block; }
 }
+
+/* ---------------- callouts: > [!note] etc. (src/lib/callouts.mjs) ---------------- */
+/* Unlayered on purpose so it wins over the typography (`prose`) utilities. */
+.callout {
+  --callout: #7ea6d8;
+  margin-block: 1.75em;
+  padding: .9em 1.15em;
+  border: 1px solid color-mix(in oklab, var(--callout) 28%, transparent);
+  border-left: 3px solid var(--callout);
+  border-radius: .5rem;
+  background: color-mix(in oklab, var(--callout) 7%, var(--surface));
+}
+/* One colour per style; Obsidian aliases share their style (e.g. faq → question). */
+.callout-note, .callout-info, .callout-todo { --callout: #7ea6d8; }
+.callout-abstract                         { --callout: #6fbfc9; }
+.callout-tip                              { --callout: #6fc1a8; }
+.callout-success                          { --callout: #7fb48a; }
+.callout-important, .callout-example      { --callout: #a99ad6; }
+.callout-question                         { --callout: #e0a36b; }
+.callout-warning                          { --callout: var(--gold); }
+.callout-caution                          { --callout: #d9806f; }
+.callout-failure, .callout-danger,
+.callout-bug                              { --callout: #e0727a; }
+.callout-quote                            { --callout: #9ba2ac; }
+
+/* Title: small gold-style label by default; a custom title reads as normal text. */
+.callout > .callout-title {
+  display: flex; align-items: center; gap: .55em;
+  margin: 0;
+  font-family: var(--font-mono); font-weight: 500; font-size: .7rem;
+  letter-spacing: .2em; text-transform: uppercase; color: var(--callout);
+}
+.callout > .callout-title.callout-title-custom {
+  font-family: var(--font-sans); font-weight: 600; font-size: 1em;
+  letter-spacing: normal; text-transform: none; color: var(--fg);
+}
+.callout > .callout-title::before {
+  content: ''; flex: none; width: .5em; height: .5em; border-radius: 999px; background: var(--callout);
+}
+.callout-title code { font-size: .9em; }
+
+/* Body */
+.callout-content { margin-top: .55em; }
+.callout-content > :first-child { margin-top: 0; }
+.callout-content > :last-child  { margin-bottom: 0; }
+.callout-content > p { margin-block: .6em; }
+
+/* Foldable: > [!faq]- (collapsed) / > [!faq]+ (open) */
+.callout-fold > summary { cursor: pointer; list-style: none; }
+.callout-fold > summary::-webkit-details-marker { display: none; }
+.callout-fold > summary::after {
+  content: '›'; margin-left: auto; font-family: var(--font-mono); font-size: 1.1rem; line-height: 1;
+  letter-spacing: 0; color: var(--callout); transition: transform .18s ease;
+}
+.callout-fold[open] > summary::after { transform: rotate(90deg); }
+@media (prefers-reduced-motion: reduce) { .callout-fold > summary::after { transition: none; } }
 
 /* ---------------- print (resume as PDF) ---------------- */
 @media print {

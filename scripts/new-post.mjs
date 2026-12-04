@@ -45,6 +45,7 @@ pubDate: ${today}
 # updatedDate: ${today}
 # ogImage: images/${slug}/cover.png
 tags: ["general"]
+# pinned: true
 draft: true
 ---
 

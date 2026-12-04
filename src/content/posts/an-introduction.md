@@ -4,6 +4,7 @@ description: "I've decided to finally test my imposter syndrome by starting a si
 pubDate: 2026-12-02
 tags: ["general"]
 draft: false
+pinned: true
 ---
 
 ## Who am I, and what am I doing here?

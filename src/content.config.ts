@@ -16,6 +16,8 @@ const posts = defineCollection({
       ogImage: image().optional(),
       tags: z.array(z.string()).default([]),
       draft: z.boolean().default(false),
+      // Keep this post at the top of the homepage regardless of date.
+      pinned: z.boolean().default(false),
     }),
 });
 

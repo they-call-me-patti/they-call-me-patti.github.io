@@ -13,6 +13,7 @@
       "# updatedDate: $CURRENT_YEAR-$CURRENT_MONTH-$CURRENT_DATE",
       "# ogImage: images/${TM_FILENAME_BASE}/cover.png",
       "tags: [\"${3:general}\"]",
+      "# pinned: true",
       "draft: true",
       "---",
       "",

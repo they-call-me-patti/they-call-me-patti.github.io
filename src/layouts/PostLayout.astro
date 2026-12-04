@@ -3,14 +3,13 @@ import BaseLayout from './BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { SITE_TITLE } from '../consts';
-import { formatDate, formatTag, type Post } from '../lib/posts';
+import { formatDate, formatTag, tagUrl, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
 }
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, ogImage, tags, draft } = post.data;
-const kicker = tags.length ? tags.map(formatTag).join(' · ') : 'Post';
 ---
 
 <BaseLayout
@@ -28,7 +27,11 @@ const kicker = tags.length ? tags.map(formatTag).join(' · ') : 'Post';
     <article class="pt-10 pb-10 sm:pt-14 max-w-3xl">
       <header>
         <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
-          <p class="kicker m-0">{kicker}</p>
+          <p class="kicker m-0">
+            {tags.length ? tags.map((tag, i) => (
+              <Fragment>{i > 0 && ' · '}<a href={tagUrl(tag)} class="hover:text-glow underline decoration-transparent hover:decoration-gold/60 underline-offset-4 transition-colors">{formatTag(tag)}</a></Fragment>
+            )) : 'Post'}
+          </p>
           {draft && <span class="chip border-dashed !text-gold/80 !border-gold/40" title="Unpublished draft — only visible in npm run dev">Draft</span>}
         </div>
         <h1 class="font-serif font-medium tracking-tight leading-[1.06] sm:leading-none text-4xl sm:text-6xl m-0">{title}</h1>
