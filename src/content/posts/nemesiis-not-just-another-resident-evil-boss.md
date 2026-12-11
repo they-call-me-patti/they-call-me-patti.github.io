@@ -5,7 +5,7 @@ pubDate: 2026-12-11
 # updatedDate: 2026-12-09
 # ogImage: images/nemesiis-not-just-another-resident-evil-boss/cover.png
 tags: ["security"]
-# pinned: true
+pinned: true
 draft: false
 ---
 ## Your cyber security marketing is enabling the adversary
