@@ -1,6 +1,6 @@
 ---
 title: "NemesIIS not just another Resident Evil boss"
-description: "The marketing is now the final boss of your organization's security posture."
+description: "Marketing is now the final boss of your organization's security posture."
 pubDate: 2026-12-11
 # updatedDate: 2026-12-09
 # ogImage: images/nemesiis-not-just-another-resident-evil-boss/cover.png
