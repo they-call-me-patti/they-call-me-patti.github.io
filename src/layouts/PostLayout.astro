@@ -3,13 +3,17 @@ import BaseLayout from './BaseLayout.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { SITE_TITLE } from '../consts';
-import { formatDate, formatTag, tagUrl, type Post } from '../lib/posts';
+import ShareButtons from '../components/ShareButtons.astro';
+import Comments from '../components/Comments.astro';
+import { formatDate, formatTag, postUrl, tagUrl, type Post } from '../lib/posts';
 
 interface Props {
   post: Post;
 }
 const { post } = Astro.props;
 const { title, description, pubDate, updatedDate, ogImage, tags, draft } = post.data;
+// Same value as the <link rel="canonical"> in BaseHead, independent of the dev server's URL.
+const canonicalURL = new URL(postUrl(post), Astro.site).href;
 ---
 
 <BaseLayout
@@ -45,6 +49,11 @@ const { title, description, pubDate, updatedDate, ogImage, tags, draft } = post.
       <div class="mt-10 border-t hairline pt-8 prose prose-site sm:prose-lg max-w-none">
         <slot />
       </div>
+
+      <ShareButtons title={title} url={canonicalURL} />
+
+      {/* No comments on drafts: a thread would publicly reveal the unpublished post. */}
+      {!draft && <Comments term={post.id} />}
 
       <nav aria-label="Post navigation" class="mt-12 pt-6 border-t hairline flex items-center justify-between gap-4 flex-wrap no-print">
         <a href="/" class="chip !text-fg hover:!border-gold/60">←&nbsp;Back to Blog</a>

@@ -66,6 +66,32 @@ At build time `astro:assets` converts these images to WebP and adds `width`, `he
 
 Every page uses `src/assets/og-default.png` as its social card unless a post sets `ogImage`. Its source is `src/assets/og-default.svg`, and the comment at the top of that file has the command to re-render it.
 
+## Comments and sharing
+
+Each published post ends with share buttons (LinkedIn, X, copy link) and a comments section powered by [giscus](https://giscus.app). The share buttons are plain links with no third-party scripts. Comments are stored as **GitHub Discussions** in this repo, in the **Comments** category, with one discussion per post. Readers sign in with GitHub to comment, and the comment is posted under their own account.
+
+- Settings live in `GISCUS` in `src/consts.ts`. Blank out `categoryId` to switch comments off on every post.
+- Draft posts never show comments.
+- A post's discussion is created by its first comment and titled with the post's file name (e.g. `an-introduction`). The first message in each thread contains a `sha1:` line that giscus uses to find it again, so don't edit or delete that line. If you rename a post's `.md` file, its old comments stay attached to the old name.
+- LinkedIn and X cache link previews. After changing a post's title, description or `ogImage`, paste the URL into the [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) to refresh it.
+
+### Moderating comments
+
+Everything happens on GitHub, in the repo's **Discussions** tab. Nothing in this codebase needs to change.
+
+| To… | Do this |
+| --- | --- |
+| Get notified of new comments | On the repo page: **Watch → Custom → Discussions**. Notifications go wherever your GitHub notification settings send them. |
+| Hide a comment (it stays on record, collapsed with a reason) | Open the post's discussion, then on the comment choose **… → Hide** and pick a reason (spam, abuse, off-topic…). |
+| Edit or delete a comment | Choose **… → Edit** or **… → Delete** on the comment. Edits show an "edited" history. |
+| Close comments on one post | Open its discussion and choose **Lock conversation** in the right sidebar. The giscus box on the post then becomes read-only. Unlock it the same way. |
+| Wipe a post's thread completely | Choose **Delete discussion** in the discussion's sidebar. The next comment on the post starts a fresh thread. |
+| Ban someone | On their GitHub profile choose **Block or report → Block user**. Blocked users can't comment on your repos. |
+| Stop a pile-on or spam wave | Go to **Settings → Moderation options → Interaction limits** and temporarily limit interactions (24 hours to 6 months) to prior contributors or collaborators. |
+| Review content readers reported | Turn on **Settings → Moderation options → Reported content**, then check the list there. |
+
+Keep the **Comments** category in the **Announcement** format (**Discussions → Categories → edit**). That way only you and giscus can open new threads, and readers can only reply under a post.
+
 ## Project layout
 
 ```text
@@ -74,7 +100,9 @@ src/
   content.config.ts     post front-matter schema
   pages/                index, about/ (résumé), posts/[slug], 404, rss.xml
   layouts/              BaseLayout (analytics TODO lives here), PostLayout
-  components/           BaseHead (SEO/OG/Twitter tags), SiteHeader, SiteFooter
+  components/           BaseHead (SEO/OG/Twitter tags), SiteHeader, SiteFooter,
+                        ShareButtons, Comments (giscus, lazy-loaded)
+  consts.ts             site title/author + GISCUS comment settings
   styles/global.css     Tailwind, design tokens, prose theme, print rules
 public/                 copied as-is: CNAME, robots.txt, favicon.svg
 scripts/new-post.mjs    `npm run new`

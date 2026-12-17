@@ -1,0 +1,81 @@
+---
+/**
+ * Giscus comments, backed by GitHub Discussions.
+ * Lazy-loaded: giscus' client script is only injected when the section
+ * scrolls near the viewport, so readers who never reach it load nothing.
+ */
+import { GISCUS } from '../consts';
+
+interface Props {
+  /** Stable key for the discussion thread; the post slug. */
+  term: string;
+}
+const { term } = Astro.props;
+const configured = Boolean(GISCUS.categoryId);
+---
+
+{configured ? (
+  <section id="comments" aria-labelledby="comments-heading" class="mt-12 pt-6 border-t hairline no-print">
+    <h2 id="comments-heading" class="kicker m-0 mb-4">Comments</h2>
+    <div
+      class="giscus min-h-40"
+      data-giscus-repo={GISCUS.repo}
+      data-giscus-repo-id={GISCUS.repoId}
+      data-giscus-category={GISCUS.category}
+      data-giscus-category-id={GISCUS.categoryId}
+      data-giscus-term={term}
+      data-giscus-theme={GISCUS.theme}
+    >
+      <noscript><p class="text-sm text-mut m-0">Comments need JavaScript (they're loaded from giscus.app).</p></noscript>
+    </div>
+  </section>
+) : import.meta.env.DEV && (
+  <p class="mt-12 pt-6 border-t hairline font-mono text-xs text-mut">
+    [dev only] Comments aren't configured yet. Add <code>GISCUS.categoryId</code> in <code>src/consts.ts</code>.
+  </p>
+)}
+
+<script>
+  const host = document.querySelector<HTMLElement>('.giscus[data-giscus-repo]');
+
+  function load() {
+    if (!host || host.dataset.loaded) return;
+    host.dataset.loaded = 'true';
+    const d = host.dataset;
+    const s = document.createElement('script');
+    s.src = 'https://giscus.app/client.js';
+    s.async = true;
+    s.crossOrigin = 'anonymous';
+    const attrs: Record<string, string> = {
+      'data-repo': d.giscusRepo!,
+      'data-repo-id': d.giscusRepoId!,
+      'data-category': d.giscusCategory!,
+      'data-category-id': d.giscusCategoryId!,
+      // Map by post slug (hashed with strict=1) so threads survive URL/title changes.
+      'data-mapping': 'specific',
+      'data-term': d.giscusTerm!,
+      'data-strict': '1',
+      'data-reactions-enabled': '1',
+      'data-emit-metadata': '0',
+      'data-input-position': 'top',
+      'data-theme': d.giscusTheme!,
+      'data-lang': 'en',
+      'data-loading': 'lazy',
+    };
+    for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v);
+    host.append(s);
+  }
+
+  if (host) {
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { io.disconnect(); load(); }
+      }, { rootMargin: '600px 0px' });
+      io.observe(host);
+    } else {
+      load();
+    }
+    // Deep links like /posts/x.html#comments should load immediately.
+    if (location.hash === '#comments') load();
+  }
+</script>
